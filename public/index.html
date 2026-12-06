@@ -161,6 +161,14 @@ section.soft{background:var(--bg-soft)}
 .avatar{width:96px;height:96px;border-radius:24px;background:linear-gradient(135deg,var(--accent),var(--ink));border-bottom:4px solid var(--gold);display:grid;place-items:center;color:#fff;font-weight:800;font-size:2rem}
 blockquote{margin:0;font-size:1.08rem;color:var(--ink-2)}
 
+/* partners */
+.partners{margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
+.partners .lbl{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.partner-row{display:flex;flex-wrap:wrap;gap:12px}
+.partner{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 16px;font-weight:700;font-family:Montserrat,"Open Sans",system-ui,sans-serif}
+.partner .dot{width:10px;height:10px;border-radius:999px;background:var(--gold);flex:none}
+.partner small{display:block;font-family:"Open Sans",system-ui,sans-serif;font-weight:400;font-size:.8rem;color:var(--muted)}
+
 /* faq */
 details{border-bottom:1px solid var(--line);padding:16px 0}
 summary{cursor:pointer;font-weight:700;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -532,6 +540,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <h2>Twenty-five years running IT for small firms. Two years running a company on AI.</h2>
       <blockquote>"I've spent my career as the outside IT lead for small businesses, with admin rights to their Microsoft tenants and a seat at the table when something goes wrong. In 2023 my wife and I started a nationwide services company and ran it on AI from day one, six people doing the work of twenty. I learned what to lock down, what to train, and what to stop paying for. That's what I bring to your firm."</blockquote>
       <p style="margin-top:14px"><strong>Dustin Jackson</strong>, Founder, Gecko Services &amp; Solutions<br><span class="fine">Denver, Colorado. Working with firms across the US.</span></p>
+      <div class="partners">
+        <div class="lbl">Registered partner</div>
+        <div class="partner-row">
+          <span class="partner"><span class="dot"></span><span>Anthropic<small>Claude partner program</small></span></span>
+          <span class="partner"><span class="dot"></span><span>OpenAI<small>Partner program</small></span></span>
+          <span class="partner"><span class="dot"></span><span>Microsoft<small>Partner Network</small></span></span>
+        </div>
+        <p class="fine" style="margin:14px 0 0;max-width:66ch">Partner status gets us early access, direct support channels, and the right licensing for your firm. It does not decide what we recommend. We pick the tool that fits your work and your compliance setup, and we'll say so when the answer is "none of the above."</p>
+      </div>
     </div>
   </div>
 </section>
@@ -603,6 +620,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <footer>
   <div class="wrap">
     <div class="foot-brand"><img src="/assets/brand/gecko-mark.svg" alt="" width="24" height="28"><span>© <span id="yr"></span> Gecko Services &amp; Solutions. Denver, Colorado. <span style="color:var(--gold);font-weight:700">Practical AI. Real Results.</span></span></div>
+    <div class="fine" style="width:100%;margin-top:-4px">Registered partner: Anthropic · OpenAI · Microsoft</div>
     <div id="mail-wrap" hidden><a href="#" id="mail-link"></a></div>
   </div>
 </footer>
