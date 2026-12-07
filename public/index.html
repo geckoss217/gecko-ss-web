@@ -114,6 +114,10 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdro
 /* sections */
 section{padding:68px 0}
 section.soft{background:var(--bg-soft)}
+.watch-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:40px;align-items:center}
+@media(max-width:860px){.watch-grid{grid-template-columns:1fr}}
+.video-frame{position:relative;border-radius:16px;overflow:hidden;background:#0D1B4B;box-shadow:0 18px 40px rgba(13,27,75,.18);aspect-ratio:16/9}
+.video-frame video{display:block;width:100%;height:100%}
 .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 @media(max-width:860px){.grid-3,.grid-2{grid-template-columns:1fr}}
@@ -282,6 +286,24 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <div class="row" data-track="tr"><span class="t">10:15</span><span>Missed call from a new number. Approved text-back asks what they need and where. Details land in the CRM with the address filled in.</span></div>
       <div class="row" data-track="tr"><span class="t">2:30</span><span>Open quotes from last week get a follow-up nudge. Two reply. Nobody had to remember.</span></div>
       <div class="row" data-track="tr"><span class="t">5:00</span><span>Owner gets a one-screen summary: jobs closed, quotes out, reviews requested. Evening back.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="watch" class="soft">
+  <div class="wrap watch-grid">
+    <div class="video-frame">
+      <video id="watch-video" controls playsinline preload="none" poster="/assets/video/gecko-prompt-pack-poster.jpg" aria-label="Video: why a $20 AI prompt pack won't change your costs or revenue">
+        <source src="/assets/video/gecko-prompt-pack.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div>
+      <span class="eyebrow">Watch &middot; 1:45</span>
+      <h2>Why a $20 AI prompt pack won't move your numbers</h2>
+      <p class="lead">Costs come down and revenue goes up when your people learn the work one job at a time, on your own files, until it's muscle memory. Dustin walks through how the first 90 days go.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#contact" data-cta="video">Book a free 30-minute call</a>
+      </div>
     </div>
   </div>
 </section>
@@ -669,6 +691,9 @@ document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click'
   setTrack(t || 'fs', false);
 })();
 
+// ---- Video ----
+(function(){ const v=document.getElementById('watch-video'); if(v) v.addEventListener('play',()=>{ window.__geckoVideoPlayed=true; },{once:true}); })();
+
 // ---- Form ----
 const form = document.getElementById('contact-form');
 const msg = document.getElementById('form-msg');
@@ -679,6 +704,7 @@ form.addEventListener('submit', async (e) => {
   const data = Object.fromEntries(new FormData(form).entries());
   if (data.company_website) return; // honeypot
   data.page = location.href;
+  data.video_played = window.__geckoVideoPlayed ? 'yes' : 'no';
   const btn = form.querySelector('button'); btn.disabled = true; btn.textContent = 'Sending...';
   try {
     const r = await fetch(FORM_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)});

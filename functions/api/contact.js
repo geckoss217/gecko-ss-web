@@ -16,6 +16,7 @@ export async function onRequestPost({ request, env }) {
     name: s(body.name, 200), business: s(body.business, 200), email: s(body.email, 200),
     phone: s(body.phone, 50), industry: s(body.industry, 100), message: s(body.message, 3000),
     budget_ok: body.budget_ok === 'yes', page: s(body.page, 500),
+    headcount: s(body.headcount, 20), track: s(body.track, 10), video_played: s(body.video_played, 5),
     received_at: new Date().toISOString(), ip: request.headers.get('cf-connecting-ip') || '',
   };
 
