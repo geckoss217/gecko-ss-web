@@ -137,7 +137,7 @@ section.soft{background:var(--bg-soft)}
 /* checklist */
 .check-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 28px;margin-top:20px}
 @media(max-width:700px){.check-grid{grid-template-columns:1fr}}
-.check-grid div{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.check-grid > div{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .check-grid b{color:var(--ink)}
 .check-grid span.ck{flex:none;width:22px;height:22px;border-radius:6px;background:var(--gold);display:grid;place-items:center;font-weight:800;font-size:.8rem;color:var(--ink);margin-top:2px}
 
@@ -606,7 +606,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       </label>
       <label>Roughly how many people? <input name="headcount" inputmode="numeric" placeholder="e.g. 12"></label>
       <label>What's the one thing you'd fix first? <textarea name="message" placeholder="Unsupervised ChatGPT use, slow IC memos, meeting notes nobody files, an exam coming up..."></textarea></label>
-      <label class="check"><input type="checkbox" name="budget_ok" value="yes" required> I understand engagements start at <span class="price-from">$7,500</span> for 90 days and the first call is free.</label>
+      <label class="check"><input type="checkbox" name="budget_ok" value="yes" required><span>I understand engagements start at <span class="price-from">$7,500</span> for 90 days and the first call is free.</span></label>
       <input class="hp" type="text" name="company_website" tabindex="-1" autocomplete="off">
       <input type="hidden" name="track" id="track-field" value="fs">
       <button class="btn btn-primary" type="submit">Send and request a call</button>
